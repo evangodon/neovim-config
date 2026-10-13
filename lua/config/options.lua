@@ -52,4 +52,5 @@ options.shortmess:append "c"
 
 options.whichwrap:append "<,>,[,],h,l"
 options.iskeyword:append "-" -- define how keywords are grouped
-vim.g.netrw_winsize = 30
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1

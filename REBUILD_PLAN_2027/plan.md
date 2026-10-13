@@ -294,10 +294,15 @@ there is a concrete local server choice and project requirement.
 
 ## Phase 6: UI Enhancements
 
-**Goal:** Improve the editor's interface for daily use.
+**Goal:** Improve the editor's interface for daily use while removing redundant UI layers.
 
-* **File Manager:** Configure a file explorer (e.g., `oil.nvim` or `neo-tree`) and map a key to toggle or open it.
-* **Statusline:** Configure a statusline (e.g., `lualine.nvim`) to show mode, branch, file name, and diagnostics.
+The detailed scope and decisions live in `REBUILD_PLAN_2027/phase_6.md`.
+
+* **File Manager:** Choose and configure a current file-navigation workflow with a key to open or toggle it.
+* **Statusline and tabline:** Decide whether plugin-based status and tab lines are necessary, then show the information required for daily work.
+* **LSP progress:** Provide lightweight feedback when a server starts, initializes, reports progress, or finishes without restoring Fidget automatically.
+* **Messaging:** Avoid duplicate notification, command-line, input, and message-history systems.
+* **Startup:** Do not add a dashboard plugin; open directly into the requested buffer or directory.
 
 ## Phase 7: Formatting & Polish (Optional)
 
