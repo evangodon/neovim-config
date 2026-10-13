@@ -22,13 +22,13 @@ recommendation for the rebuild.
 | `neovim/nvim-lspconfig` | deleted | LSP | Language-server configuration | Replaced in Phase 4 by Neovim's native `vim.lsp.config()` and `vim.lsp.enable()` with host-managed executables. |
 | `williamboman/mason-lspconfig.nvim` | deleted | LSP tooling | Mason/LSP bridge | Not migrated. Native LSP configuration does not install or manage servers. |
 | `williamboman/mason.nvim` | deleted | LSP tooling | External-tool installer | Not migrated. Language-server installation remains outside Neovim. |
-| `folke/lazydev.nvim` | open | LSP enhancement | Lua and Neovim API metadata | Dependency of `nvim-lspconfig`, loaded for Lua. Supplies Lua library definitions, including `vim.uv`, and is also registered as a Blink completion source. |
-| `saghen/blink.cmp` | open | Autocomplete | Completion engine | Direct, eagerly loaded. Provides LSP, LazyDev, path, snippet, and buffer completion, completion navigation, documentation popups, and LSP capability integration. Builds with Cargo. |
-| `rafamadriz/friendly-snippets` | open | Snippets | Snippet collection | Dependency of `blink.cmp`. Provides community-maintained snippet definitions. |
-| `L3MON4D3/LuaSnip` | open | Snippets | Snippet engine | Direct, pinned to the v2 release line. Builds optional JavaScript regexp support. No explicit Blink integration is configured here. |
+| `folke/lazydev.nvim` | migrated | LSP enhancement | Lua and Neovim API metadata | Loaded for Lua buffers and integrated as a Blink source for Neovim API and `vim.uv` completion. |
+| `saghen/blink.cmp` | migrated | Autocomplete | Completion engine | Current `main`/v2 line. Uses `blink.lib`, native `vim.snippet`, friendly-snippets, LSP, path, buffer, and LazyDev sources; builds the current native implementation when Cargo is available. |
+| `rafamadriz/friendly-snippets` | migrated | Snippets | Snippet collection | Dependency of the current Blink line and loaded by its built-in snippet source. |
+| `L3MON4D3/LuaSnip` | deleted | Snippets | Snippet engine | Removed from the rebuild. Current Blink uses Neovim's built-in `vim.snippet` integration. |
 | `ray-x/go.nvim` | open | Language tooling | Go development support | Direct, loaded for Go. Adds Go commands and mappings for imports, filling structs, error handling, documentation, and tests. |
 | `ray-x/guihua.lua` | open | Language tooling | Go UI dependency | Dependency of `go.nvim`. Supplies UI support used by the Go tooling plugin. |
-| `mickael-menu/zk-nvim` | open | Notes/LSP | ZK note-management integration | Direct, loaded for Markdown. Starts the `zk` LSP, attaches in ZK notebooks, uses Telescope for selection, and adds note hover, definition, and diagnostic mappings. |
+| `mickael-menu/zk-nvim` | open | Notes/LSP | ZK note-management integration | Deferred. ZK remains part of later notes and knowledge-base work rather than the generic native LSP migration. |
 | `nvim-treesitter/nvim-treesitter` | migrated | Syntax | Parsing, highlighting, indentation | Migrated in Phase 3 to the current main branch. Installs the configured parsers through the `tree-sitter` CLI; Neovim owns highlighting and indentation through native Treesitter APIs. |
 | `JoosepAlviste/nvim-ts-context-commentstring` | open | Editing | Context-aware comment strings | Dependency of `Comment.nvim`. Determines the appropriate comment syntax inside embedded Treesitter regions. |
 | `numToStr/Comment.nvim` | open | Editing | Comment toggling | Direct. Provides linewise, blockwise, visual, and operator-pending commenting with Treesitter-aware comment strings. |

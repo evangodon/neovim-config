@@ -42,7 +42,29 @@ cannot be represented accurately, and document those exceptions with the narrowe
 
 7. **Portability:** Avoid hardcoded user paths, host-specific assumptions, and terminal-specific behavior. Use environment variables, Neovim path functions, executable checks, and feature detection where appropriate. Kitty-only or machine-specific integrations must degrade gracefully when unavailable.
 
-8. **Plugin boundaries:** Group related plugin specifications by feature, such as multiple formatting plugins in `formatting.lua`. Keep a plugin in its own file when it has substantial configuration, distinct lifecycle behavior, or needs independent migration tracking. The grouping is organizational and must not prevent lazy-loading plugins independently.
+8. **Plugin boundaries:** Group related plugin specifications by feature, such as multiple formatting-related plugins in `formatting.lua`. Keep a plugin in its own file when it has substantial configuration, distinct lifecycle behavior, or needs independent migration tracking. The grouping is organizational and must not prevent lazy-loading plugins independently.
+
+## Dependency Currency Policy
+
+Prefer the latest stable release or documented current major line of every plugin rather than preserving
+legacy versions from the stable configuration. When the latest line has breaking changes, migrate the
+configuration to that line deliberately instead of pinning an older release for convenience.
+
+For each plugin migration:
+
+- Check the plugin's official installation and migration documentation before writing its specification.
+- Use the plugin's current recommended API, dependency model, build requirements, and Neovim version
+  support.
+- Record intentional version constraints only when the latest line is incompatible with the target
+  Neovim version, host toolchain, or project requirements.
+- Treat unpinned latest-version usage as an ongoing maintenance responsibility, not a guarantee that
+  future upstream changes will remain compatible.
+- Revisit plugin specifications during validation when upstream releases change behavior, and update
+  the phase record with any migration notes or deferred work.
+
+The target is current upstream compatibility, not blind use of an arbitrary unreleased commit. A release
+or branch described by the plugin maintainers as the current supported line is preferred over an older
+stable line when both support this configuration.
 
 ---
 
@@ -202,8 +224,9 @@ markers:
 | Config | Executable | Filetypes | Initial disposition |
 |---|---|---|---|
 | `lua_ls` | `lua-language-server` | Lua | Enable when installed; use LuaJIT and Neovim runtime library settings. |
-| `ts_ls` | `typescript-language-server` | JavaScript, TypeScript, JSX, TSX | Enable when installed. |
-| `denols` | `deno` | JavaScript, TypeScript, JSX, TSX | Enable only for Deno projects, without competing with `ts_ls`. |
+| `ts_ls` | `typescript-language-server` | JavaScript, TypeScript, JSX, TSX | Enable for non-Bun, non-Deno projects when installed; skip Bun and Deno roots. |
+| `bun_ts` | `bunx --bun typescript-language-server` | JavaScript, TypeScript, JSX, TSX | Enable for Bun roots marked by `tsconfig.json`, `bunfig.toml`, `bun.lock`, or `bun.lockb`. |
+| `denols` | `deno` | JavaScript, TypeScript, JSX, TSX | Enable only for Deno projects, without competing with `ts_ls` or `bun_ts`. |
 | `eslint` | `vscode-eslint-language-server` | JavaScript, TypeScript, JSX, TSX | Enable when installed and an ESLint project marker exists. |
 | `gopls` | `gopls` | Go, Go module files | Enable when installed. |
 | `jsonls` | `vscode-json-language-server` | JSON and JSONC | Enable when installed. |
@@ -217,8 +240,11 @@ there is a concrete local server choice and project requirement.
 
 - Check `vim.fn.executable()` before defining and enabling each external server.
 - Use project markers such as `.git`, `package.json`, `tsconfig.json`, `deno.json`, `deno.jsonc`,
-  `eslint.config.js`, `go.mod`, `Gemfile`, `.luarc.json`, and `.git` to determine roots.
-- Prevent `denols` and `ts_ls` from attaching to the same project.
+  `bunfig.toml`, `bun.lock`, `bun.lockb`, `eslint.config.js`, `go.mod`, `Gemfile`, and `.luarc.json`
+  to determine roots.
+- Prevent `denols`, `bun_ts`, and `ts_ls` from attaching to the same project.
+- Keep Bun's TypeScript server project-aware; Bun type declarations may still require a project
+  `tsconfig.json` or a file-level `/// <reference types="bun-types" />` directive.
 - Configure diagnostics centrally with the existing icon and virtual-text policy, without coupling it
   to a UI plugin.
 - Add one `LspAttach` autocmd that creates buffer-local, capability-aware mappings for definition,
@@ -230,7 +256,10 @@ there is a concrete local server choice and project requirement.
 - Preserve other Neovim LSP defaults unless there is a documented reason to override them.
 - Make repeated configuration loads safe and avoid require-time server startup side effects beyond
   explicit setup from `init.lua`.
-- Log missing servers at debug or info level rather than treating them as startup errors.
+- Log missing servers at debug level through Neovim's file-backed log API rather than displaying startup notifications.
+- Expose a readable `:LspStatus` floating window showing the current buffer, attached clients, roots,
+  enabled matching configs, and launch commands.
+- Use the existing dot diagnostic sign for every diagnostic severity.
 
 ### Verification
 
@@ -252,10 +281,16 @@ there is a concrete local server choice and project requirement.
 
 ## Phase 5: Autocompletion & Snippets
 
-**Goal:** Provide intelligent code completion.
+**Goal:** Provide intelligent code completion using the plugin's current supported release line.
 
-* **Implementation:** Set up an autocomplete engine (e.g., `blink.cmp` or `nvim-cmp`).
-* **Integration:** Ensure the completion engine correctly sources data from the native LSP client, buffer text, and snippets.
+* **Implementation:** Migrate the latest supported `blink.cmp` line for the target Neovim version,
+  including any current breaking changes, renamed APIs, new dependencies, and build requirements.
+* **Integration:** Ensure the completion engine correctly sources data from the native LSP client, buffer
+  text, filesystem paths, and snippets, with capabilities wired into native LSP configuration.
+* **Snippets:** Configure the current recommended snippet engine integration and load the maintained
+  community snippet collection where supported.
+* **Verification:** Check official Blink migration and installation documentation before implementation,
+  then validate completion, snippets, LSP capability negotiation, missing-tool startup, and formatting.
 
 ## Phase 6: UI Enhancements
 
