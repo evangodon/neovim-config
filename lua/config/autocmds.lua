@@ -80,7 +80,6 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
   end,
 })
 
--- Neovim owns highlighting and indentation, and missing parsers are harmless.
 vim.api.nvim_create_autocmd("FileType", {
   group = group,
   desc = "Start treesitter highlighting and indentation when a parser exists",
