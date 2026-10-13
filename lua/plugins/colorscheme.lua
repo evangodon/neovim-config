@@ -201,11 +201,6 @@ function M.config()
         WinBar = { fg = palette.subtext1, bg = palette.base },
         WinBarNC = { fg = palette.subtext1, bg = palette.overlay2 },
 
-        -- Grapple
-        GrappleNormal = { bg = palette.base },
-        GrappleBorder = { bg = palette.base },
-
-        -- lualine
         DiffAdd = { fg = palette.green, bg = no_color },
         DiffChange = { fg = palette.yellow, bg = no_color },
         DiffDelete = { fg = palette.maroon, bg = no_color },

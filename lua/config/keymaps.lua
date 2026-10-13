@@ -63,14 +63,21 @@ map("n", "<TAB>", "<cmd>bnext<CR>", opts)
 map("n", "[b", "<cmd>bprevious<CR>", opts)
 map("n", "<S-TAB>", "<cmd>bprevious<CR>", opts)
 
-map("n", "<Del>", function()
+local function switch_to_last_buffer()
   local last_buf = vim.fn.bufnr "#"
   local last_buf_ft = vim.bo[last_buf].filetype
 
   if last_buf ~= -1 and last_buf_ft ~= "NvimTree" then
     vim.cmd "b#"
   end
-end, { noremap = true, silent = true, desc = "Switch to last buffer, but not NvimTree" })
+end
+
+map(
+  "n",
+  "<BS>",
+  switch_to_last_buffer,
+  { noremap = true, silent = true, desc = "Switch to last buffer, but not NvimTree" }
+)
 
 -- Autocommand to set keymaps when entering a quickfix buffer
 vim.api.nvim_create_autocmd("FileType", {

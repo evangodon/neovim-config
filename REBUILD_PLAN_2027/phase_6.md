@@ -2,7 +2,7 @@
 
 ## Status
 
-In progress. Native statusline and winbar are implemented; LSP progress feedback and broader UI review remain.
+In progress. Lualine is retained for statusline and winbar behavior; LSP progress feedback and broader UI review remain.
 
 ## Decisions
 
@@ -69,14 +69,11 @@ In progress. Native statusline and winbar are implemented; LSP progress feedback
 - Review whether command-line, input, notification, and message UI plugins are still needed separately.
 - Remove redundant UI dependencies rather than migrating them automatically.
 
-## Native statusline and winbar
+## Statusline and winbar
 
-- Replaced Lualine with `lua/features/statusline.lua`, loaded explicitly from `init.lua`.
-- Preserved mode, branch, cached Git diff counts, Grapple tags, effective indentation, LSP client count,
-  filetype, inactive location, and active/inactive filename winbars.
-- Git state is refreshed asynchronously and missing Git or optional Grapple state renders empty.
-- Added native `HideUI` behavior for statusline, Tabby, and window-local winbars.
-- Full validation passes, including restricted-PATH startup and LuaLS.
+- Retained Lualine instead of proceeding with the native replacement experiment.
+- Updated the restored configuration for current Neovim APIs and the migrated utility modules.
+- Kept Tabby as the independent tabline provider.
 
 ## Next session
 

@@ -45,7 +45,7 @@ recommendation for the rebuild.
 | `catppuccin/nvim` | migrated | Colorscheme | Primary theme | Migrated in Phase 2, priority 1000. The custom Embark-derived dark palette, inactive-window dimming, and integrations were ported as-is. Clock-based light/dark selection now lives in `lua/plugins/colorscheme.lua`. |
 | `embark-theme/vim` | deleted | Colorscheme | Embark theme | Was installed but never selected by the theme switcher. Not ported. |
 | `EdenEast/nightfox.nvim` | deleted | Colorscheme | Nightfox theme | Compiled a custom Dayfox palette, but its five flavours were unreachable because both light and dark resolved to Catppuccin. Not ported. |
-| `nvim-lualine/lualine.nvim` | deleted | UI/statusline | Statusline and winbar | Replaced in Phase 6 by configuration-owned native statusline and winbar expressions. |
+| `nvim-lualine/lualine.nvim` | migrated | UI/statusline | Statusline and winbar | Current upstream configuration restored with mode, branch, diff, filename, indentation, LSP client count, and active/inactive winbars. |
 | `nanozuki/tabby.nvim` | migrated | UI/tabline | Tab and buffer line | Uses the current `line` renderer API for the NeoVim header, tab indicators, listed buffers, changed state, and NvimTree exclusion. The unused working-directory label, Grapple dependency, and legacy helpers were removed. |
 | `petertriho/nvim-scrollbar` | open | UI/navigation | Scrollbar and signs | Direct. Displays cursor, Git, and change indicators in the active window and integrates with Gitsigns and Zen Mode. |
 | `rachartier/tiny-inline-diagnostic.nvim` | open | Diagnostics/UI | Inline diagnostics | Direct, priority 1000. Displays diagnostics inline using the configured non-nerd-font preset. |
@@ -56,8 +56,8 @@ recommendation for the rebuild.
 | `stevearc/dressing.nvim` | open | UI/input | Improved input and select UI | Direct, loaded lazily. Replaces basic input UI with improved presentation and disables window blending for inputs. |
 | `nvim-telescope/telescope.nvim` | migrated | Search/navigation | Fuzzy finder | Migrated in Phase 3 with lazy key-triggered loading for files, grep, current-buffer search, recent files, diagnostics, marks, and colorschemes. The unused knowledge-base extension was intentionally not ported. |
 | `nvim-telescope/telescope-fzf-native.nvim` | migrated | Search | Native fuzzy sorting | Migrated in Phase 3 as a Telescope dependency; its native build and extension loading were verified successfully. |
-| `cbochs/grapple.nvim` | open | Navigation/workspace | Tagged-file navigation | Direct and dependency of Lualine and Tabby. Provides Git-scoped file tags, a Telescope extension, tag toggles, and statusline/tabline integration. |
-| `nvim-lua/plenary.nvim` | open | Library | Lua utility functions | Dependency of Grapple and Todo Comments. Supplies shared Lua utilities. |
+| `cbochs/grapple.nvim` | deleted | Navigation/workspace | Tagged-file navigation | Removed because tagged-file navigation is not part of the WIP configuration. |
+| `nvim-lua/plenary.nvim` | open | Library | Lua utility functions | Dependency of Todo Comments. Supplies shared Lua utilities. |
 | `folke/which-key.nvim` | deleted | UI/keymaps | Keymap discovery | Direct and dependency of Grapple. Displayed keymap popups, supported grouped mappings, and enabled spelling suggestions while disabling marks integration. Removed in Phase 1 and replaced with the dependency-free popup in `lua/util/keymap_popup.lua`, bound to `<leader>?`. |
 | `nvim-tree/nvim-tree.lua` | migrated | Files | File explorer | Current v1.18 line. Replaces netrw with a Git- and diagnostic-aware tree, current API mappings, directory handling, and a `<leader>e` toggle. |
 | `MagicDuck/grug-far.nvim` | open | Search/replace | Project find and replace | Direct, loaded by command. Provides an interactive project-wide replacement interface with normal and visual-mode mappings. |

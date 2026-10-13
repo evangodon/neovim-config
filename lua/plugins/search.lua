@@ -130,6 +130,7 @@ function M.config()
       oldfiles = {
         theme = "dropdown",
         only_cwd = true,
+        include_current_session = false,
         previewer = false,
         prompt_title = "Recent Files",
         results_title = "",
