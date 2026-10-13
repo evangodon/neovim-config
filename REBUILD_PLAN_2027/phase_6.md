@@ -2,7 +2,7 @@
 
 ## Status
 
-Planning.
+In progress. Native statusline and winbar are implemented; LSP progress feedback and broader UI review remain.
 
 ## Decisions
 
@@ -69,10 +69,20 @@ Planning.
 - Review whether command-line, input, notification, and message UI plugins are still needed separately.
 - Remove redundant UI dependencies rather than migrating them automatically.
 
+## Native statusline and winbar
+
+- Replaced Lualine with `lua/features/statusline.lua`, loaded explicitly from `init.lua`.
+- Preserved mode, branch, cached Git diff counts, Grapple tags, effective indentation, LSP client count,
+  filetype, inactive location, and active/inactive filename winbars.
+- Git state is refreshed asynchronously and missing Git or optional Grapple state renders empty.
+- Added native `HideUI` behavior for statusline, Tabby, and window-local winbars.
+- Full validation passes, including restricted-PATH startup and LuaLS.
+
 ## Next session
 
-- Decide whether to keep `nvim-lualine/lualine.nvim` or replace it with a native statusline.
-- Define the exact statusline information and layout before implementing it.
+- Add lightweight LSP progress feedback without restoring Fidget.
+- Verify nvim-tree resize redraw behavior and investigate its signcolumn spacing.
+- Review remaining Phase 6 messaging and diagnostics UI.
 
 ## Deferred candidates
 
