@@ -46,7 +46,7 @@ recommendation for the rebuild.
 | `embark-theme/vim` | deleted | Colorscheme | Embark theme | Was installed but never selected by the theme switcher. Not ported. |
 | `EdenEast/nightfox.nvim` | deleted | Colorscheme | Nightfox theme | Compiled a custom Dayfox palette, but its five flavours were unreachable because both light and dark resolved to Catppuccin. Not ported. |
 | `nvim-lualine/lualine.nvim` | open | UI/statusline | Statusline and winbar | Direct. Shows mode, branch, diff, filename, Grapple tags, indentation, LSP client count, diagnostics, and Git changes; also configures a path-shortened filename winbar. |
-| `nanozuki/tabby.nvim` | migrated | UI/tabline | Tab and buffer line | Uses the current `line` renderer API for the NeoVim header, working directory, tab indicators, listed buffers, changed state, and NvimTree exclusion. The unused Grapple dependency and legacy helpers were removed. |
+| `nanozuki/tabby.nvim` | migrated | UI/tabline | Tab and buffer line | Uses the current `line` renderer API for the NeoVim header, tab indicators, listed buffers, changed state, and NvimTree exclusion. The unused working-directory label, Grapple dependency, and legacy helpers were removed. |
 | `petertriho/nvim-scrollbar` | open | UI/navigation | Scrollbar and signs | Direct. Displays cursor, Git, and change indicators in the active window and integrates with Gitsigns and Zen Mode. |
 | `rachartier/tiny-inline-diagnostic.nvim` | open | Diagnostics/UI | Inline diagnostics | Direct, priority 1000. Displays diagnostics inline using the configured non-nerd-font preset. |
 | `j-hui/fidget.nvim` | deleted | LSP/UI | LSP progress | Removed from the rebuild. Phase 6 must provide another lightweight way to show LSP startup and progress. |
