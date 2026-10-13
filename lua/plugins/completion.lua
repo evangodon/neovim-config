@@ -23,6 +23,9 @@ return {
     end,
     opts = function()
       return {
+        enabled = function()
+          return not vim.tbl_contains({ "DressingInput" }, vim.bo.filetype) and vim.bo.buftype ~= "prompt"
+        end,
         keymap = {
           preset = "default",
           ["<C-k>"] = { "select_prev", "fallback" },
@@ -54,8 +57,13 @@ return {
             "buffer",
           },
           providers = {
+            snippets = {
+              max_items = 5,
+              min_keyword_length = 2,
+            },
             lazydev = {
               module = "lazydev.integrations.blink",
+              score_offset = 100,
             },
           },
           per_filetype = {
