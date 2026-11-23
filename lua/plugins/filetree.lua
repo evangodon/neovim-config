@@ -29,6 +29,7 @@ return {
 
       local function on_attach(buffer)
         api.map.on_attach.default(buffer)
+        vim.keymap.del("n", "<C-t>", { buffer = buffer })
 
         local function opts(description)
           return {

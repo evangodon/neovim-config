@@ -85,7 +85,7 @@ return {
 
                 return {
                   line.sep("", highlight, theme.fill),
-                  buf.is_current() and "▉ " or "  ",
+                  { "▉ ", hl = highlight },
                   buf.name(),
                   buf.is_changed() and "˖" or "",
                   " ",

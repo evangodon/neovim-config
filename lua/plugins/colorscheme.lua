@@ -188,6 +188,8 @@ function M.config()
         GitSignsDeleteLn = { fg = palette.red, bg = no_color },
         Visual = { fg = palette.text, bg = util.darken(palette.mauve, 0.08, palette.base) },
         VertSplit = { bg = palette.crust, fg = palette.crust },
+        WinSeparator = { bg = palette.surface0, fg = palette.surface0 },
+        NvimTreeWinSeparator = { bg = palette.surface0, fg = palette.surface0 },
         WarningMsg = { fg = palette.flamingo },
 
         -- TabLine

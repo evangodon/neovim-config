@@ -2,14 +2,13 @@
 
 ## Status
 
-In progress. Lualine is retained for statusline and winbar behavior; LSP progress feedback and broader UI review remain.
+In progress. Lualine is retained for statusline and winbar behavior; Fidget now provides LSP progress feedback; GitSigns, Diffview, and Openingh are migrated; broader UI review remains.
 
 ## Decisions
 
 - Do not migrate `goolord/alpha-nvim`.
-- Remove `j-hui/fidget.nvim` from the rebuild.
-- Provide a lightweight way to see when an LSP server is starting, initializing, reporting progress,
-  or finishing, without bringing Fidget back automatically.
+- Keep `j-hui/fidget.nvim` at v2.0.0 for LSP progress feedback.
+- Keep Fidget focused on LSP progress while Snacks remains the notification backend.
 
 ## Scope to decide
 
@@ -39,9 +38,6 @@ In progress. Lualine is retained for statusline and winbar behavior; LSP progres
   the project location.
 - Remove the unused Grapple dependency and unused path, padding, and theme helpers.
 - Keep `vim.o.showtabline = 2` as the explicit always-visible tabline setting.
-- Investigate the apparent leading space in nvim-tree. The likely cause is its reserved
-  `view.signcolumn = "yes"`; compare `signcolumn`, renderer icon padding, and indentation before deciding
-  whether to disable the column or move diagnostic/bookmark indicators into the text area.
 
 ### Statusline and tabline
 
@@ -60,7 +56,7 @@ In progress. Lualine is retained for statusline and winbar behavior; LSP progres
 ### Diagnostics and LSP progress
 
 - Decide whether diagnostics should use native virtual text, inline diagnostics, signs, or a combination.
-- Add a small progress/status mechanism for LSP startup and progress events.
+- Use Fidget v2.0.0 for LSP startup and progress events.
 - Avoid duplicate notification and message-history systems when evaluating Noice, Snacks, or another UI.
 
 ### Startup and messaging
@@ -77,14 +73,12 @@ In progress. Lualine is retained for statusline and winbar behavior; LSP progres
 
 ## Next session
 
-- Add lightweight LSP progress feedback without restoring Fidget.
-- Verify nvim-tree resize redraw behavior and investigate its signcolumn spacing.
 - Review remaining Phase 6 messaging and diagnostics UI.
 
 ## Deferred candidates
 
 - `alpha-nvim`: explicitly deleted.
-- `fidget.nvim`: explicitly deleted; replacement LSP progress behavior is required before Phase 6 completes.
+- `fidget.nvim`: retained at v2.0.0 for LSP progress feedback.
 - `FylerOrg/fyler.nvim`: promising future file-tree alternative; revisit after its integrations mature or
   if the desired buffer-oriented workflow becomes more important than nvim-tree compatibility.
 - Scrollbar, focus mode, dashboard alternatives, and broader notification polish remain undecided.
