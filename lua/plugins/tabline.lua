@@ -49,6 +49,13 @@ return {
         return string.rep(" ", math.max(0, padding))
       end
 
+      ---@return string
+      local function folder_name()
+        local cwd = vim.fn.getcwd()
+        local name = vim.fn.fnamemodify(cwd, ":t")
+        return name ~= "" and name or cwd
+      end
+
       return {
         line = function(line)
           local width = tree_width()
@@ -60,6 +67,10 @@ return {
                 { "vim", hl = theme.header_vim },
               }
             or { logo }
+
+          local bufs = line.bufs().filter(function(buf)
+            return not buf.name():match "NvimTree"
+          end)
 
           return {
             header,
@@ -74,27 +85,25 @@ return {
                 margin = "",
               }
             end) or "",
-            buffer_padding(#line.tabs().tabs, width),
-            line
-              .bufs()
-              .filter(function(buf)
-                return not buf.name():match "NvimTree"
-              end)
-              .foreach(function(buf)
-                local highlight = buf.is_current() and theme.current_tab or theme.tab
+            #bufs.bufs > 0 and buffer_padding(#line.tabs().tabs, width) or "",
+            line.truncate_point(),
+            bufs.foreach(function(buf)
+              local highlight = buf.is_current() and theme.current_tab or theme.tab
 
-                return {
-                  line.sep("", highlight, theme.fill),
-                  { "▉ ", hl = highlight },
-                  buf.name(),
-                  buf.is_changed() and "˖" or "",
-                  " ",
-                  line.sep(" ", highlight, theme.fill),
-                  hl = highlight,
-                  margin = "",
-                }
-              end),
+              return {
+                line.sep("", highlight, theme.fill),
+                { "▉ ", hl = highlight },
+                buf.name(),
+                buf.is_changed() and "˖" or "",
+                " ",
+                line.sep(" ", highlight, theme.fill),
+                hl = highlight,
+                margin = "",
+              }
+            end),
             line.spacer(),
+            { " 󰉋 ", hl = theme.logo },
+            { folder_name() .. " ", hl = theme.tab },
             hl = theme.fill,
           }
         end,

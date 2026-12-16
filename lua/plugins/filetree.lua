@@ -73,6 +73,7 @@ return {
           timeout = 500,
         },
         renderer = {
+          root_folder_label = false,
           group_empty = true,
           icons = {
             git_placement = "before",
