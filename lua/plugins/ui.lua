@@ -14,6 +14,7 @@ return {
       require("config.logging").setup_notify()
     end,
     opts = {
+      explorer = { enabled = false },
       notifier = {
         enabled = true,
         level = vim.log.levels.TRACE,

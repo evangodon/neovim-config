@@ -24,9 +24,9 @@ local warned = {}
 ---@type boolean
 local busy = false
 
---- Command to run once the current one finishes.
----@type string[]?
-local queued = nil
+--- Commands waiting to run once the current one finishes.
+---@type string[][]
+local queued = {}
 
 --- Populate the managed set and source directory without blocking startup.
 ---@return nil
@@ -92,7 +92,7 @@ local function report_failure(cmd, result)
   end
 end
 
---- Run a chezmoi command, then run the queued command if there is one.
+--- Run a chezmoi command, then drain the next queued command if there is one.
 ---@param cmd string[]
 ---@return nil
 local function run(cmd)
@@ -105,12 +105,29 @@ local function run(cmd)
       report_failure(cmd, result)
     end
 
-    local next_cmd = queued
-    queued = nil
+    local next_cmd = table.remove(queued, 1)
     if next_cmd then
       run(next_cmd)
     end
   end)
+end
+
+--- Check whether two command argument lists are identical.
+---@param left string[]
+---@param right string[]
+---@return boolean
+local function same_cmd(left, right)
+  if #left ~= #right then
+    return false
+  end
+
+  for index, value in ipairs(left) do
+    if right[index] ~= value then
+      return false
+    end
+  end
+
+  return true
 end
 
 --- Run a chezmoi command, queueing it behind any command already in flight.
@@ -118,7 +135,12 @@ end
 ---@return nil
 local function enqueue(cmd)
   if busy then
-    queued = cmd
+    for _, pending in ipairs(queued) do
+      if same_cmd(pending, cmd) then
+        return
+      end
+    end
+    table.insert(queued, cmd)
     return
   end
 
@@ -170,12 +192,15 @@ local function sync_to_target(filepath)
 end
 
 --- Route a write to the correct chezmoi command, on BufWritePost since both read from disk.
+---@param args { buf: integer }
 ---@return nil
-local function on_buf_write_post()
-  local filepath = vim.fn.expand "%:p"
+local function on_buf_write_post(args)
+  local filepath = vim.api.nvim_buf_get_name(args.buf)
   if filepath == "" then
     return
   end
+
+  filepath = vim.fn.fnamemodify(filepath, ":p")
 
   if is_source_file(filepath) then
     sync_to_target(filepath)
@@ -206,7 +231,7 @@ function M.status()
     current_is_source_file = filepath ~= "" and is_source_file(filepath) or false,
     cached_source_paths = vim.tbl_count(source_paths),
     busy = busy,
-    queued = queued and table.concat(queued, " ") or "(none)",
+    queued = #queued,
   }
 end
 

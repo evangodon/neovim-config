@@ -56,28 +56,16 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- Add color highlighting to .rasi files (the config for rofi)
-vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
-  group = group,
-  pattern = { "*.rasi", "*.rasi.tmpl" },
-  command = "set filetype=css",
-})
-
--- When using the tmpl files for Chezmoi, change the file type to the destination file type
-vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
-  group = group,
-  pattern = "*.*.tmpl",
-  callback = function()
-    local filename = vim.fn.expand "%:t"
-    if filename:match "^.*%.rasi%.tmpl$" then
-      return
-    end
-
-    local filetype = filename:match "^.*%.(.*)%.tmpl$"
-    if filetype then
-      vim.bo.filetype = filetype
-    end
-  end,
+vim.filetype.add({
+  extension = {
+    rasi = "css",
+  },
+  pattern = {
+    [".*%.rasi%.tmpl"] = "css",
+    [".*%.([%w_+-]+)%.tmpl"] = function(_, _, ext)
+      return vim.filetype.match({ filename = "file." .. ext }) or ext
+    end,
+  },
 })
 
 vim.api.nvim_create_autocmd("FileType", {

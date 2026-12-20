@@ -5,6 +5,7 @@ local M = {}
 ---@class KeymapPopupEntry
 ---@field lhs string Left-hand side of the mapping, in :map-compatible form.
 ---@field rhs string Right-hand side of the mapping.
+---@field has_callback boolean Whether the mapping is backed by a Lua callback.
 ---@field desc string Mapping description, or an empty string when none is set.
 ---@field modes string[] Modes the mapping applies to.
 
@@ -69,6 +70,7 @@ local function to_entry(mapping, leader)
   return {
     lhs = format_lhs(lhs, leader),
     rhs = type(mapping.rhs) == "string" and mapping.rhs or "",
+    has_callback = type(mapping.callback) == "function",
     desc = mapping.desc or "",
     modes = { mode },
   }
@@ -91,7 +93,7 @@ local function collect_entries()
       if entry then
         local existing = by_lhs[entry.lhs]
         if existing then
-          if not vim.tbl_contains(existing.modes, entry.modes[1]) then
+          if not vim.list_contains(existing.modes, entry.modes[1]) then
             table.insert(existing.modes, entry.modes[1])
           end
           if existing.desc == "" and entry.desc ~= "" then
@@ -123,23 +125,32 @@ local function collect_entries()
   return entries
 end
 
+--- Pad a string to a target display width, accounting for multibyte characters.
+---@param text string
+---@param target integer
+---@return string
+local function pad_right(text, target)
+  local padding = math.max(0, target - vim.fn.strdisplaywidth(text))
+  return text .. string.rep(" ", padding)
+end
+
 --- Render entries as aligned display lines.
 ---@param entries KeymapPopupEntry[]
 ---@return string[]
 local function render(entries)
-  local lhs_width = #"Mapping"
-  local mode_width = #"Mode"
+  local lhs_width = vim.fn.strdisplaywidth "Mapping"
+  local mode_width = vim.fn.strdisplaywidth "Mode"
 
   for _, entry in ipairs(entries) do
-    lhs_width = math.max(lhs_width, #entry.lhs)
-    mode_width = math.max(mode_width, #table.concat(entry.modes, ""))
+    lhs_width = math.max(lhs_width, vim.fn.strdisplaywidth(entry.lhs))
+    mode_width = math.max(mode_width, vim.fn.strdisplaywidth(table.concat(entry.modes, "")))
   end
 
   ---@type string[]
   local lines = {}
-  local header = string.format("%-" .. lhs_width .. "s  %-" .. mode_width .. "s  %s", "Mapping", "Mode", "Description")
+  local header = pad_right("Mapping", lhs_width) .. "  " .. pad_right("Mode", mode_width) .. "  Description"
   table.insert(lines, header)
-  table.insert(lines, string.rep("-", #header))
+  table.insert(lines, string.rep("-", vim.fn.strdisplaywidth(header)))
 
   for _, entry in ipairs(entries) do
     local modes = {}
@@ -149,17 +160,18 @@ local function render(entries)
 
     local description = entry.desc
     if description == "" then
-      description = entry.rhs ~= "" and entry.rhs or "(no description)"
+      if entry.rhs ~= "" then
+        description = entry.rhs
+      elseif entry.has_callback then
+        description = "<Lua function>"
+      else
+        description = "(no description)"
+      end
     end
 
     table.insert(
       lines,
-      string.format(
-        "%-" .. lhs_width .. "s  %-" .. mode_width .. "s  %s",
-        entry.lhs,
-        table.concat(modes, ""),
-        description
-      )
+      pad_right(entry.lhs, lhs_width) .. "  " .. pad_right(table.concat(modes, ""), mode_width) .. "  " .. description
     )
   end
 
@@ -179,7 +191,7 @@ local function open_float(lines)
 
   local width = 0
   for _, line in ipairs(lines) do
-    width = math.max(width, #line)
+    width = math.max(width, vim.fn.strdisplaywidth(line))
   end
 
   local max_height = math.max(1, vim.o.lines - 4)
@@ -189,7 +201,6 @@ local function open_float(lines)
   local window = vim.api.nvim_open_win(buffer, true, {
     relative = "editor",
     style = "minimal",
-    border = "single",
     title = " Leader mappings ",
     title_pos = "center",
     width = width,

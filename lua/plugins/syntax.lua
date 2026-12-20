@@ -3,19 +3,26 @@
 local notify = require "util.notify"
 
 local parsers = {
+  "bash",
+  "css",
+  "fish",
+  "go",
+  "html",
+  "hurl",
+  "javascript",
+  "json",
+  "lua",
   "markdown",
   "markdown_inline",
-  "fish",
-  "lua",
-  "html",
-  "css",
-  "javascript",
-  "typescript",
-  "tsx",
-  "go",
+  "query",
   "ruby",
   "sql",
-  "hurl",
+  "toml",
+  "tsx",
+  "typescript",
+  "vim",
+  "vimdoc",
+  "yaml",
 }
 
 local M = {

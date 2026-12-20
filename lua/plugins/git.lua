@@ -1,17 +1,24 @@
+local floating_window = require "util.floating_window"
+local notify = require "util.notify"
+
+---@return nil
 local function launch_lazygit()
   if vim.fn.executable "lazygit" == 0 then
-    vim.notify("lazygit is not installed", vim.log.levels.WARN)
+    notify.warn "lazygit is not installed"
     return
   end
 
-  vim.cmd "botright split | terminal lazygit"
-  vim.cmd "startinsert"
+  floating_window.with_output_from("lazygit", function()
+    vim.cmd.startinsert()
+  end)
 end
 
+---@return nil
 local function diff_against_parent()
   require("gitsigns").diffthis "~"
 end
 
+---@return nil
 local function setup_gitsigns()
   local gitsigns = require "gitsigns"
 

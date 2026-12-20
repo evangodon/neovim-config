@@ -50,10 +50,10 @@ function M.config()
       theme = "auto",
       component_separators = { left = "", right = "" },
       section_separators = { left = "", right = "" },
-      disabled_filetypes = { statusline = { "dashboard", "NvimTree", "Outline" }, winbar = { "NvimTree", "alpha" } },
+      disabled_filetypes = { statusline = { "NvimTree" }, winbar = { "NvimTree" } },
       always_divide_middle = true,
     },
-    extensions = { "symbols-outline", "toggleterm" },
+    extensions = {},
     sections = {
       lualine_a = { { "mode", icons_enabled = true } },
       lualine_b = {

@@ -7,7 +7,7 @@ return {
       return
     end
 
-    local bun_root = vim.fs.root(buffer, { "tsconfig.json", "bunfig.toml", "bun.lock", "bun.lockb" })
+    local bun_root = vim.fs.root(buffer, { "bunfig.toml", "bun.lock", "bun.lockb" })
     if bun_root then
       return
     end

@@ -4,8 +4,8 @@ local notify = require "util.notify"
 
 local M = {}
 
---- Everything lualine draws, all of which the command removes.
-local lualine_places = { "statusline", "tabline", "winbar" }
+--- Everything lualine owns; tabby owns tabline separately.
+local lualine_places = { "statusline", "winbar" }
 
 --- Option values from before hiding, so the toggle can put them back.
 ---@type { laststatus: integer, showtabline: integer, relativenumber: boolean }?
@@ -19,11 +19,18 @@ local function hide()
     relativenumber = vim.o.relativenumber,
   }
 
-  require("lualine").hide({ place = lualine_places, unhide = false })
+  local ok_lualine, lualine = pcall(require, "lualine")
+  if ok_lualine then
+    lualine.hide({ place = lualine_places, unhide = false })
+  end
 
-  local ok, gitsigns = pcall(require, "gitsigns")
-  if ok then
+  local ok_gitsigns, gitsigns = pcall(require, "gitsigns")
+  if ok_gitsigns then
     gitsigns.toggle_signs(false)
+  end
+
+  if vim.fn.exists ":ScrollbarHide" == 2 then
+    vim.cmd "ScrollbarHide"
   end
 
   vim.o.laststatus = 0
@@ -33,11 +40,18 @@ end
 
 ---@return nil
 local function restore()
-  require("lualine").hide({ place = lualine_places, unhide = true })
+  local ok_lualine, lualine = pcall(require, "lualine")
+  if ok_lualine then
+    lualine.hide({ place = lualine_places, unhide = true })
+  end
 
-  local ok, gitsigns = pcall(require, "gitsigns")
-  if ok then
+  local ok_gitsigns, gitsigns = pcall(require, "gitsigns")
+  if ok_gitsigns then
     gitsigns.toggle_signs(true)
+  end
+
+  if vim.fn.exists ":ScrollbarShow" == 2 then
+    vim.cmd "ScrollbarShow"
   end
 
   if saved then

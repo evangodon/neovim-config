@@ -1,10 +1,12 @@
 --- Notifications, via snacks when loaded and `vim.notify` otherwise.
 
+local logging = require "config.logging"
+
 local M = {}
 
 ---@alias UtilNotifyLevel "trace"|"debug"|"info"|"warn"|"error"
 
-local logger = vim.log.new({ name = "nvim-2027", level = vim.log.levels.TRACE })
+local logger = logging.get_logger()
 
 --- The handler in place before any notifier plugin replaced it, so recording never recurses.
 local builtin_notify = vim.notify

@@ -1,8 +1,9 @@
 local floating_window = require "util.floating_window"
 local icons = require "util.icons"
+local logging = require "config.logging"
 
 local group = vim.api.nvim_create_augroup("config_lsp", { clear = true })
-local logger = vim.log.new({ name = "nvim-2027", level = vim.log.levels.TRACE })
+local logger = logging.get_logger()
 
 vim.diagnostic.config({
   signs = {
@@ -17,7 +18,13 @@ vim.diagnostic.config({
   update_in_insert = false,
   virtual_text = { spacing = 2 },
   severity_sort = true,
-  float = { border = "rounded" },
+  jump = {
+    on_jump = function(diagnostic, bufnr)
+      if diagnostic then
+        vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+      end
+    end,
+  },
 })
 
 vim.api.nvim_create_autocmd("LspAttach", {
@@ -130,8 +137,6 @@ local servers = {
   { name = "ruby_lsp", executable = "ruby-lsp" },
 }
 
-local enabled_servers = {}
-
 vim.api.nvim_create_user_command("LspStatus", function()
   local buffer = vim.api.nvim_get_current_buf()
   local clients = vim.lsp.get_clients({ bufnr = buffer })
@@ -180,24 +185,16 @@ vim.api.nvim_create_user_command("LspStatus", function()
   floating_window.show_lines(lines, "LSP status", highlights)
 end, { desc = "Show native LSP status" })
 
----@param filetype string
-local function enable_servers_for(filetype)
-  for _, server in ipairs(servers) do
-    local config = vim.lsp.config[server.name]
-    if not enabled_servers[server.name] and config and vim.tbl_contains(config.filetypes or {}, filetype) then
-      enabled_servers[server.name] = true
-      if vim.fn.executable(server.executable) == 1 then
-        vim.lsp.enable(server.name)
-      else
-        logger.debug(("LSP server unavailable: %s (%s)"):format(server.name, server.executable))
-      end
-    end
+---@type string[]
+local enabled_names = {}
+for _, server in ipairs(servers) do
+  if vim.fn.executable(server.executable) == 1 then
+    table.insert(enabled_names, server.name)
+  else
+    logger.debug(("LSP server unavailable: %s (%s)"):format(server.name, server.executable))
   end
 end
 
-vim.api.nvim_create_autocmd("FileType", {
-  group = group,
-  callback = function(args)
-    enable_servers_for(vim.bo[args.buf].filetype)
-  end,
-})
+if #enabled_names > 0 then
+  vim.lsp.enable(enabled_names)
+end

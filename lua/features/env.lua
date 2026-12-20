@@ -11,6 +11,10 @@ local env_file = vim.fn.stdpath "config" .. "/.env"
 ---@type table<string, string>
 local values = {}
 
+--- Track whether a load has already been attempted so missing files are not reported repeatedly.
+---@type boolean
+local loaded = false
+
 --- Read and parse every `KEY="value"` line.
 ---@return table<string, string>
 local function read()
@@ -22,7 +26,7 @@ local function read()
 
   local parsed = {}
   for line in file:lines() do
-    local key, value = line:match '([%w_]*)="+(.+)"'
+    local key, value = line:match '^%s*([%a_][%w_]*)%s*=%s*"(.-)"%s*$'
     if key then
       parsed[key] = value
     end
@@ -34,10 +38,11 @@ end
 
 ---@return nil
 local function load()
-  if next(values) then
+  if loaded then
     return
   end
 
+  loaded = true
   values = read()
 end
 

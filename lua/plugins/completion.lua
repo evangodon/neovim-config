@@ -24,7 +24,7 @@ return {
     opts = function()
       return {
         enabled = function()
-          return not vim.tbl_contains({ "DressingInput" }, vim.bo.filetype) and vim.bo.buftype ~= "prompt"
+          return not vim.list_contains({ "DressingInput" }, vim.bo.filetype) and vim.bo.buftype ~= "prompt"
         end,
         keymap = {
           preset = "default",

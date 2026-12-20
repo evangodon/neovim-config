@@ -15,10 +15,11 @@ options.pumheight = 10 -- pop up menu height
 options.showmode = false -- we don't need to see things like -- INSERT -- anymore
 options.showtabline = 2 -- always show tabs
 options.smartcase = true -- smart case
-options.smartindent = true -- make indenting smarter again
+options.copyindent = true -- copy the previous indentation on autoindenting
 options.splitbelow = true -- force all horizontal splits to go below current window
 options.splitright = true -- force all vertical splits to go to the right of current window
 options.swapfile = false -- creates a swapfile
+options.winborder = "rounded" -- default border for floating windows
 
 options.timeoutlen = 500 -- time to wait for a mapped sequence to complete (in milliseconds)
 options.undofile = true -- enable persistent undo
@@ -36,17 +37,9 @@ options.wrap = false -- display lines as one long line
 options.scrolloff = 8 -- start scrolling before hitting top or bottom of screen
 options.sidescrolloff = 8
 options.laststatus = 3 -- set a global status line
-options.fillchars = { eob = " " } -- Don't show `~` character on nonexistent lines, and | character between buffers
-options.fillchars:append "vert: "
+options.fillchars = { eob = " ", vert = " " } -- Hide `~` on nonexistent lines and `|` between splits
 
 -- options.shell = "/bin/fish"
-
-local buffer = vim.bo
-
-buffer.smartindent = true -- Makes indenting smart
-buffer.copyindent = true -- copy the previous indentation on autoindenting
-
-vim.wo.fillchars = "eob: " -- Remove tilde in sidebar
 
 options.shortmess:append "c"
 

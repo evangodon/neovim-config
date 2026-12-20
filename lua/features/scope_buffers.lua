@@ -7,9 +7,6 @@ local M = {}
 ---@type table<integer, integer[]>
 M.cache = {}
 
----@type integer
-M.last_tab = 0
-
 ---@return nil
 function M.on_tab_new_entered()
   vim.bo[0].buflisted = true
@@ -41,13 +38,20 @@ function M.on_tab_leave()
       vim.bo[buf].buflisted = false
     end
   end
-
-  M.last_tab = tab
 end
 
 ---@return nil
 function M.on_tab_closed()
-  M.cache[M.last_tab] = nil
+  ---@type table<integer, boolean>
+  local valid = {}
+  for _, tab in ipairs(vim.api.nvim_list_tabpages()) do
+    valid[tab] = true
+  end
+  for tab in pairs(M.cache) do
+    if not valid[tab] then
+      M.cache[tab] = nil
+    end
+  end
 end
 
 ---@return nil
