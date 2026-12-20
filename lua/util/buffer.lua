@@ -36,4 +36,28 @@ function M.close_all_but_current()
   end
 end
 
+--- Close the current buffer, moving to the previous one first when others remain.
+---@return nil
+function M.close_buffer()
+  local shown = M.listed()
+  if #shown == 0 then
+    return
+  end
+
+  local target = vim.api.nvim_get_current_buf()
+  if #shown > 1 then
+    vim.cmd "bprevious"
+  end
+
+  if vim.bo[target].modified then
+    local name = vim.api.nvim_buf_get_name(target)
+    local choice = vim.fn.confirm("Delete modified buffer " .. name .. "?", "&Yes\n&No", 2)
+    if choice ~= 1 then
+      return
+    end
+  end
+
+  vim.api.nvim_buf_delete(target, { force = true })
+end
+
 return M

@@ -21,6 +21,11 @@ local function oldfiles()
 end
 
 ---@return nil
+local function command_history()
+  require("telescope.builtin").command_history({ default_text = vim.fn.escape(vim.fn.getcmdline(), '"') })
+end
+
+---@return nil
 local function resume()
   require("telescope.builtin").resume()
 end
@@ -51,6 +56,7 @@ local M = {
     { "<C-p>", find_files, desc = "Find files" },
     { "<C-t>", live_grep, desc = "Grep files" },
     { "<C-f>", buffer_fuzzy_find, desc = "Fuzzy find current buffer" },
+    { "<C-f>", command_history, mode = "c", desc = "Fuzzy command history" },
     { "<leader>r", oldfiles, desc = "View recent files" },
     { "<leader>R", resume, desc = "Resume last search" },
     { "<leader>d", diagnostics, desc = "View diagnostics" },

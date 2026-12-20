@@ -24,10 +24,24 @@ Keep the annotation block itself tight. One annotation per parameter, no extra p
 - `lua/config/` is editor configuration, `lua/util/` is reusable helpers, `lua/features/` is our own
   behaviour with an explicit `setup()`, and `lua/plugins/` holds plugin specifications.
 
+## Logs
+
+Errors land in three files under `stdpath("log")`, which is `~/.local/state/nvim-2027/logs`:
+
+- `messages.log` holds every message, including the Lua errors and tracebacks that Neovim writes
+  nowhere else. `'verbosefile'` appends, so delete the file to start over.
+- `nvim-2027.log` holds `util.notify` output and every `vim.notify` call, with levels and timestamps.
+- `nvim.log` holds Neovim's own warnings and errors.
+
+## Git
+
+- Push and pull this repository with the `evangodon` GitHub account, never `evangodon-ls`.
+
 ## Before calling work complete
 
 ```sh
-.crush/skills/validating-neovim-commands/scripts/validate.sh
+# Lives in the stable configuration root and validates this worktree by default.
+~/.config/nvim/scripts/validate_config
 ```
 
 All checks must pass, including LuaLS at zero problems. Do not silence a diagnostic by weakening

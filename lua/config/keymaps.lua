@@ -62,6 +62,9 @@ map("n", "<C-n>", "<cmd>bnext<CR>", opts)
 map("n", "<TAB>", "<cmd>bnext<CR>", opts)
 map("n", "[b", "<cmd>bprevious<CR>", opts)
 map("n", "<S-TAB>", "<cmd>bprevious<CR>", opts)
+map("n", "<C-w>", function()
+  require("util.buffer").close_buffer()
+end, { noremap = true, silent = true, desc = "Close current buffer" })
 
 local function switch_to_last_buffer()
   local last_buf = vim.fn.bufnr "#"

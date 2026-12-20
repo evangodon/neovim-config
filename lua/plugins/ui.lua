@@ -8,6 +8,11 @@ return {
         Snacks.notifier.show_history()
       end, {})
     end,
+    config = function(_, opts)
+      require("snacks").setup(opts)
+      -- Snacks claims `vim.notify` in its own setup, so the logging override goes on afterwards.
+      require("config.logging").setup_notify()
+    end,
     opts = {
       notifier = {
         enabled = true,

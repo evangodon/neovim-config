@@ -103,7 +103,11 @@ return {
   },
   {
     "almo7aya/openingh.nvim",
-    cmd = { "OpenInGHFile", "OpenInGHFileLines", "OpenInGHFile+", "OpenInGHFileLines+" },
+    init = function()
+      -- The commands only accept a register argument when this is set before they are created.
+      vim.g.openingh_copy_to_register = true
+    end,
+    cmd = { "OpenInGHFile", "OpenInGHFileLines" },
     keys = {
       { "<leader>gO", "<cmd>OpenInGHFile<CR>", desc = "Open file in GitHub" },
       { "<leader>gO", "<cmd>OpenInGHFileLines<CR>", desc = "Open lines in GitHub", mode = "x" },
